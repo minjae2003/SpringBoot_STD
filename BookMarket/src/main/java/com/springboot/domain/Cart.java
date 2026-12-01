@@ -42,7 +42,11 @@ public class Cart{
 			grandTotal = grandTotal.add(item.getTotalPrice());
 		}
 	}
-	
+	public void removeCartItem(CartItem item) {
+		String bookid = item.getBook().getBookid();
+		cartItems.remove(bookid);//bookid의 도서 삭제
+		updateGrandTotal();		//총액갱신
+	}
 /*
 	public String getCartId() {
 		return cartId;

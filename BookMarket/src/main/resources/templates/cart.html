@@ -28,11 +28,13 @@
 
  	<div class="row align-items-md-stretch">
  		<div class="col-md-12">	
-			<form  name="clearForm"   method="post">
-		  		<input type="hidden" name="_method" value="delete"/>
-	         	<a th:href="'javascript:clearCart()'"  class="btn btn-danger" style="float:left">삭제하기</a> 	
-				<a href="#" class="btn btn-success  text-right" style="float:right">주문하기 	</a>
-		 	</form >
+			<form name="clearForm" method="post">
+    <input type="hidden" name="_method" value="delete"/>
+    <a th:href="'javascript:clearCart()'" class="btn btn-danger"
+       style="float:left">삭제하기</a>
+    <a href="#" class="btn btn-success text-right" style="float:right">
+       주문하기</a>
+</form>
 		</div>
 	</div>
 	<div style="padding-top: 50px">
@@ -45,20 +47,20 @@
 			<th>비고</th>
 			<th></th>
 		</tr>		
-		<form  name="removeForm"   id="removeForm"  method="post">	
-		 <input type="hidden" name="_method" value="delete"/>
-			<div th:if="${cart != null}" >
-			<div th:each="item:${cart.cartItems}">
-			<tr>
-				<td th:text="${item.value.book.bookId} + '-' + ${item.value.book.name}"/></td>
-				<td th:text="${item.value.book.unitPrice}"/></td>
-				<td th:text="${item.value.quantity}"/></td>
-				<td th:text="${item.value.totalPrice}"/></td>					
-		    	<td> <a th:href="'javascript:removeFromCart(\'' +${item.value.book.bookId} +'\',\''+${cartId} +'\')'"  ><span class="badge text-bg-danger" th:text ="삭제"></span></a></td>		
-		    </tr>			
-			</div>
-		    </div> 
-		</form>	
+		<form name="removeForm" id="removeForm" method="post">
+<input type="hidden" name="_method" value="delete"/>
+<div th:if="${cart != null}">
+<div th:each="item:${cart.cartItems}">
+<tr>
+    <td th:text="${item.value.book.bookid} + '-' + ${item.value.book.name}"></td>
+    <td th:text="${item.value.book.unitPrice}"></td>
+    <td th:text="${item.value.quantity}"></td>
+    <td th:text="${item.value.totalPrice}"></td>
+    <td><a th:href="'javascript:removeFromCart(\'' + ${item.value.book.bookid} + '\',\'' + ${cartId} + '\')'"><span class="badge text-bg-danger" th:text="삭제"></span></a></td>
+</tr>
+</div>
+</div>
+</form>
 		</table>
 	
 		<div class="text-end" style="padding-right:30px">	

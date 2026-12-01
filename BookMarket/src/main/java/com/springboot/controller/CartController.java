@@ -60,6 +60,21 @@ public class CartController {
 	    cart.addCartItem(new CartItem(book));         // 장바구니에 bookId 도서 등록하기
 	    cartService.update(sessionId, cart);          // 장바구니 갱신하기
 	}
+	@DeleteMapping("/book/{bookId}")
+	@ResponseStatus(value = HttpStatus.NO_CONTENT)
+	public void removeCartByItem(@PathVariable("bookId") String bookId,
+	        HttpServletRequest request) {
+	    String sessionId = request.getSession(true).getId();   // 장바구니 ID 가져오기
+	    Cart cart = cartService.read(sessionId);      // 장바구니 내 모든 정보 가져오기
+	    if(cart == null)
+	        cart = cartService.create(new Cart(sessionId));
+	    Book book = bookService.getBookById(bookId);  // bookId 정보 가져오기
+	    if(book == null)
+	        throw new IllegalArgumentException(new BookIdException(bookId));
+	    cart.removeCartItem(new CartItem(book));      // 장바구니에 bookId 도서 삭제하기
+	    cartService.update(sessionId, cart);          // 장바구니 갱신하기
+	}
+	
 	@PostMapping
 	public @ResponseBody Cart create(@RequestBody Cart cart ) {	
 		System.out.println("bbb  ");
