@@ -42,7 +42,7 @@
 			<h3 th:text ="${book.name}"></h3> 
 			<p th:text ="${book.description}"></p>
 			<br>
-			<p><b>도서코드 : </b><span class="badge text-bg-info" th:text ="${book.bookid}"></span>
+			<p><b>도서코드 : </b><span class="badge text-bg-info" th:text ="${book.bookId}"></span>
 			<p><b>저자</b> : <span th:text ="${book.author}">
 			<p><b>출판사</b> : <span th:text ="${book.publisher}">
 			<p><b>출판일</b> : <span th:text ="${book.releaseDate}">
@@ -53,7 +53,7 @@
 			<form  name="addForm"  id="addForm"  method="post" > 
 				<input type="hidden" name="_method" value="put"/>
 				<!--  	<p><a href="#" class="btn btn-primary">도서주문 &raquo;</a>-->
-				<p><a th:href="'javascript:addToCart(\''+${book.bookid}+'\')'" class="btn btn-primary">도서주문 &raquo;</a>  
+				<p><a th:href="'javascript:addToCart(\''+${book.bookId}+'\')'" class="btn btn-primary">도서주문 &raquo;</a>  
 				<a href="/BookMarket/cart" class="btn btn-warning">장바구니 &raquo;</a>
 				<a href="/BookMarket/books" class="btn btn-secondary">도서 목록 &raquo;</a>  
 			</form>				

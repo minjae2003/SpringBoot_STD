@@ -19,21 +19,21 @@ import org.springframework.security.web.SecurityFilterChain;
 @EnableWebSecurity
 public class SecurityConfig{
 
-   @Bean
+	@Bean
 	protected PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 	
 
-    @Bean
-    protected UserDetailsService users() {		
+	@Bean
+	protected UserDetailsService users() {		
 		UserDetails admin = User.builder()
 			.username("Admin")
 			.password(passwordEncoder().encode("Admin1234"))
 			.roles("ADMIN")
 			.build();
 		return new InMemoryUserDetailsManager(admin);
-   }
+	}
 	
     @Bean
     protected SecurityFilterChain filterChain(HttpSecurity http) throws Exception {	
@@ -41,30 +41,68 @@ public class SecurityConfig{
     	http
     	.csrf(AbstractHttpConfigurer::disable)
 
-	// 특정 URL에 대한 권한 설정.
+		// 특정 URL에 대한 권한 설정.
         .authorizeHttpRequests(
         		authorizeRequests -> authorizeRequests            
-        		.requestMatchers("/books/add").hasRole("ADMIN" )      
+        		.requestMatchers("/books/add").hasRole("ADMIN" )     
+        		.requestMatchers("/order/list").hasRole("ADMIN" ) 
         		.anyRequest().permitAll()
         )
-        .formLogin(
-        		formLogin->formLogin
-        		.loginPage("/login")//사용자 정의 로그인 페이지
-        		.loginProcessingUrl("/login")//로그인 정의
-        		.defaultSuccessUrl("/books/add")//로그인 성공시 이동하는 페이지
-        		.failureUrl("/loginfailed")//로그인 실패시 실행
-        		.usernameParameter("username")//사용자 이름(계정)
-        		.passwordParameter("password")//사용자 계정 비밀번호
-        		//Customizer.withDefaults()
-        		)  
+        
+        //.formLogin(Customizer.withDefaults());  
+        
+       .formLogin(
+        	formLogin->formLogin    
+		    
+		    .loginPage("/login") // 사용자 정의 로그인 페이지
+		    .loginProcessingUrl("/login")
+		    .defaultSuccessUrl("/books/add")// 로그인 성공 후 이동 페이지
+		    .failureUrl("/loginfailed") // 로그인 실패 후 이동 페이지
+ 			.usernameParameter("username")
+ 			.passwordParameter("password")
+ 			
+        )
+        
     	.logout(
-    			logout->logout
-    			.logoutUrl("/logout")
-    			.logoutSuccessUrl("/login")
-    			);
-                
+    			logout -> logout
+    			.logoutUrl("/logout")             		
+		      .logoutSuccessUrl("/login")
+	    );
+		
+        
         return http.build();
         
     }
+
+   
+    
+    
+
+   /* @Bean
+    public WebSecurityCustomizer webSecurityCustomizer() {
+    	return(web) -> web.ignoring().requestMatchers(PathRequest.toStaticResources().atCommonLocations());
+    }
+    */
+    /*
+    @Bean
+    public InMemoryUserDetailsManager userDetailsService() {
+    	 UserDetails user1 = User.withUsername("user1")
+    	            .password(passwordEncoder().encode("user1Pass"))
+    	            .roles("USER")
+    	            .build();
+    	        UserDetails user2 = User.withUsername("user2")
+    	            .password(passwordEncoder().encode("user2Pass"))
+    	            .roles("USER")
+    	            .build();
+    	            
+    	        UserDetails admin = User.withUsername("admin")
+    	            .password(passwordEncoder().encode("adminPass"))
+    	            .roles("ADMIN")
+    	            .build();
+    	       // return new InMemoryUserDetailsManager(user1, user2, admin);
+    	        return new InMemoryUserDetailsManager( admin);
+    }
+    */
+    
 
 }

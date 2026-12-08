@@ -11,7 +11,7 @@ import lombok.Data;
 @Data
 public class Book {
 	@BookId
-	private String bookid;//도서id
+	private String bookId;//도서id
 	private String name;//도서 제목
 	private BigDecimal unitPrice;//가격
 	private String author;//저자

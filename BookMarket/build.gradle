@@ -31,7 +31,9 @@ dependencies {
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 	compileOnly 'org.projectlombok:lombok'
 	annotationProcessor 'org.projectlombok:lombok'
-
+	
+	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+	implementation group: 'com.mysql', name: 'mysql-connector-j' //데이터베이스 연동
  
 }
 

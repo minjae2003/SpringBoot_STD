@@ -26,7 +26,8 @@ public class Cart{
 		this.cartId = cartId;
 	}
 	public void addCartItem(CartItem item) {
-		String bookId = item.getBook().getBookid();
+		String bookId = item.getBook().getBookId();
+		
 		if(cartItems.containsKey(bookId)) {
 			CartItem cartItem = cartItems.get(bookId);
 			cartItem.setQuantity(cartItem.getQuantity()+item.getQuantity());
@@ -43,8 +44,8 @@ public class Cart{
 		}
 	}
 	public void removeCartItem(CartItem item) {
-		String bookid = item.getBook().getBookid();
-		cartItems.remove(bookid);//bookid의 도서 삭제
+		String bookId = item.getBook().getBookId();
+		cartItems.remove(bookId);//bookid의 도서 삭제
 		updateGrandTotal();		//총액갱신
 	}
 /*

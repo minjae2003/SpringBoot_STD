@@ -4,6 +4,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.springboot.domain.Cart;
+import com.springboot.exception.CartException;
 import com.springboot.repository.CartRepository;
 
 @Service
@@ -25,4 +26,19 @@ public class CartServiceImpl implements CartService{
 	public void delete(String cartId) {
 		cartRepository.delete(cartId);
 	}
-}
+	
+	public Cart validateCart(String cartId) {
+
+	      Cart cart = cartRepository.read(cartId);
+
+	      if(cart==null || cart.getCartItems().size()==0) {
+
+	         throw new CartException(cartId);
+
+	      } 
+
+	      return cart;
+
+	   }
+	
+}	

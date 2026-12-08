@@ -20,7 +20,7 @@ public class BookRepositoryImpl implements BookRepository {
     public BookRepositoryImpl() {
 
         Book book1 = new Book();
-        book1.setBookid("ISBN1234");
+        book1.setBookId("ISBN1234");
         book1.setName("자바스크립트 입문");
         book1.setUnitPrice(new BigDecimal(30000));
         book1.setAuthor("조현영");
@@ -37,7 +37,7 @@ public class BookRepositoryImpl implements BookRepository {
         book1.setFileName("ISBN1234.jpg");
         
         Book book2 = new Book();
-        book2.setBookid("ISBN1235");
+        book2.setBookId("ISBN1235");
         book2.setName("파이썬의 정석");
         book2.setUnitPrice(new BigDecimal(29800));
         book2.setAuthor("조용주, 임좌상");
@@ -53,7 +53,7 @@ public class BookRepositoryImpl implements BookRepository {
         book2.setFileName("ISBN1235.jpg");
         
         Book book3 = new Book();
-        book3.setBookid("ISBN1236");
+        book3.setBookId("ISBN1236");
         book3.setName("안드로이드 프로그래밍");
         book3.setUnitPrice(new BigDecimal(36000));
         book3.setAuthor("송미영");
@@ -84,8 +84,8 @@ public class BookRepositoryImpl implements BookRepository {
         for (int i = 0; i < listOfBooks.size(); i++) {
             Book book = listOfBooks.get(i);
 
-            if (book != null && book.getBookid() != null
-                    && book.getBookid().equals(bookId)) {
+            if (book != null && book.getBookId() != null
+                    && book.getBookId().equals(bookId)) {
 
                 bookInfo = book;
                 break;
