@@ -25,3 +25,7 @@ function clearCart(cartId) {
 	
 	}
 }
+function deleteConfirm(id) {
+	if (confirm("삭제 합니다!!") == true) location.href = "/BookMarket/books/delete?id=" + id;
+	else return;
+}

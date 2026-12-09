@@ -1,4 +1,4 @@
-<html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head> 
 	<meta charset="UTF-8">
 	<title>도서 상세  정보</title>
@@ -42,13 +42,15 @@
 			<p><b>재고수</b> : <span th:text ="${book.unitsInStock}">
 			<h4 th:text ="${book.unitPrice}+'원'"></h4>
 			<br>			
-			<form  name="addForm"  id="addForm"  method="post" > 
-				<input type="hidden" name="_method" value="put"/>
-				<!--  	<p><a href="#" class="btn btn-primary">도서주문 &raquo;</a>-->
-				<p><a th:href="'javascript:addToCart(\''+${book.bookId}+'\')'" class="btn btn-primary">도서주문 &raquo;</a>  
-				<a href="/BookMarket/cart" class="btn btn-warning">장바구니 &raquo;</a>
-				<a href="/BookMarket/books" class="btn btn-secondary">도서 목록 &raquo;</a>  
-			</form>				
+			<form name="addForm" id="addForm" method="post">
+	<input type="hidden" name="_method" value="put"/>
+	<p><a th:href="'javascript:addToCart(\''+${book.bookId}+'\')'" class="btn btn-primary">도서주문 &raquo;</a>
+	<a href="/BookMarket/cart" class="btn btn-warning">장바구니 &raquo;</a>
+	<a href="/BookMarket/books" class="btn btn-secondary">도서 목록 &raquo;</a>
+
+	<a sec:authorize="hasRole('ROLE_ADMIN')" th:href="'/BookMarket/books/update?id='+${book.bookId}" class="btn btn-success">수정 &raquo;</a>
+	<a sec:authorize="hasRole('ROLE_ADMIN')" th:href="'javascript:deleteConfirm(\''+${book.bookId}+'\')'" class="btn btn-danger">삭제 &raquo;</a>
+</form>			
 		</div> 
   </div>
   

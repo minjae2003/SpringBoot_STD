@@ -13,6 +13,8 @@ public interface BookService {
 
     public Book getBookById(String bookId);
     void setNewBook(Book book);
+    void setUpdateBook(Book book);
+    void setDeleteBook(String bookID);
     public List<Book> getBookListByCategory(String category);
     Set<Book> getBookListByFilter(Map<String, List<String>> filter);
 }

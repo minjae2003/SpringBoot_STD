@@ -10,6 +10,8 @@ public interface BookRepository {
 	List<Book> getAllBookList();
 	Book getBookById(String bookId);
 	void setNewBook(Book book);
+	void setUpdateBook(Book book);
+	void setDeleteBook(String bookID);
 	List<Book> getBookListByCategory(String category);
 	Set<Book> getBookListByFilter(Map<String, List<String>> filter);
 

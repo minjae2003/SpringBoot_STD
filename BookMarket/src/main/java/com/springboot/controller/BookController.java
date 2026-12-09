@@ -148,7 +148,7 @@ public class BookController {
     public void initBinder(WebDataBinder binder) {
 
         binder.setAllowedFields(
-                "bookid",
+                "bookId",
                 "name",
                 "unitPrice",
                 "author",
@@ -161,4 +161,36 @@ public class BookController {
                 "bookImage"
         );
     }
+    @GetMapping("/update") 
+	public String getUpdateBookForm(@ModelAttribute("updateBook") Book book, @RequestParam("id") String bookId, Model model) {
+		Book bookById = bookService.getBookById(bookId);
+		model.addAttribute("book", bookById);
+		return "updateForm";
+	} 
+	   
+	@PostMapping("/update") 
+	public String processUpdatewBookForm(@ModelAttribute("updateBook") Book book) {
+		
+		MultipartFile bookImage = book.getBookImage();
+					
+		//String rootDirectory = fileDir;
+		if (bookImage!=null && !bookImage.isEmpty()) {
+			try {
+				String fname = bookImage.getOriginalFilename(); 
+				bookImage.transferTo(new File(fileDir + fname));
+				book.setFileName(fname);
+			} catch (Exception e) {
+				throw new RuntimeException("Book Image saving failed", e);
+			}
+		}
+		bookService.setUpdateBook(book);
+		return "redirect:/books";
+		
+	} 
+	@GetMapping("/delete")
+	public String getDeleteBookForm(@RequestParam("id") String bookId) {
+	    bookService.setDeleteBook(bookId);
+	    return "redirect:/books";
+	}
+    
 }
