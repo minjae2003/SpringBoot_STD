@@ -16,6 +16,7 @@ public class BookServiceImpl implements BookService {
     @Autowired
     private BookRepository bookRepository;
 
+    // 도서 삭제 시 해당 도서의 리뷰도 함께 지우기 위해 사용
     @Autowired
     private ReviewService reviewService;
 
@@ -44,9 +45,12 @@ public class BookServiceImpl implements BookService {
     public void setNewBook(Book book) {
     	bookRepository.setNewBook(book);
     }
+    // 도서 정보 수정 → 리포지토리에 위임
     public void setUpdateBook(Book book) {
     	bookRepository.setUpdateBook(book);
     }
+    // 도서 삭제
+    // review 테이블이 bookId로 도서를 참조하므로, 리뷰를 먼저 지우고 도서를 지운다.
     public void setDeleteBook(String bookID) {
     	reviewService.deleteReviewsByBook(bookID);   // 도서의 리뷰 먼저 삭제
     	bookRepository.setDeleteBook(bookID);

@@ -13,6 +13,12 @@ import com.springboot.domain.Review;
 
 import jakarta.transaction.Transactional;
 
+/**
+ * 리뷰 저장소 (Spring Data JPA)
+ * - save, findById, deleteById 등 기본 메서드는 JpaRepository가 제공한다.
+ * - @Query : JPQL(엔티티 이름 Review, 필드 이름 bookId 기준)로 직접 작성한 쿼리
+ * - @Modifying + @Transactional : 조회가 아닌 DELETE 쿼리를 실행할 때 필요
+ */
 @Repository
 public interface ReviewRepository extends JpaRepository<Review, Long> {
 

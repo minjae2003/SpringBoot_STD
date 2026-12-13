@@ -13,8 +13,8 @@ public interface BookService {
 
     public Book getBookById(String bookId);
     void setNewBook(Book book);
-    void setUpdateBook(Book book);
-    void setDeleteBook(String bookID);
+    void setUpdateBook(Book book);        // 도서 정보 수정
+    void setDeleteBook(String bookID);    // 도서 삭제 (리뷰 포함)
     public List<Book> getBookListByCategory(String category);
     Set<Book> getBookListByFilter(Map<String, List<String>> filter);
 }

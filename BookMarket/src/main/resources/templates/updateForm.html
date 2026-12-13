@@ -24,11 +24,15 @@
 				</div>
 		 	</div>
 	  <div class="col-md-8">
+		<!-- 도서 수정 폼
+		     th:object="${book}" : 컨트롤러가 넘긴 기존 도서 정보로 입력칸을 채움
+		     enctype="multipart/form-data" : 이미지 파일을 함께 전송하기 위해 필요 -->
 		<form th:object="${book}" action="/BookMarket/books/update"    method="post"  enctype="multipart/form-data">  
       
       <div class="mb-3 row">
 	<label class="col-sm-2 control-label">도서 ID</label>
 	<div class="col-sm-3">
+		<!-- readonly : 수정은 막고 값은 전송됨 (disabled면 값이 전송되지 않아 bookId가 null이 됨) -->
 		<input type="text" class="form-control" th:field="*{bookId}" readonly/>
 	</div>
 </div>
@@ -96,6 +100,7 @@
       <div class="mb-3 row">
          <label class="col-sm-2 control-label" >이미지</label>
          <div class="col-sm-7">	
+              <!-- 새 이미지를 선택하지 않으면 기존 이미지가 유지됨 -->
               <input type="file"  name="bookImage"  class="form-control" />
          </div>
      </div>

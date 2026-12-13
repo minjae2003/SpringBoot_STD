@@ -25,6 +25,8 @@ function clearCart(cartId) {
 	
 	}
 }
+// 도서 삭제 확인창
+// 상세페이지 [삭제] 버튼에서 호출 → [확인]을 누르면 /books/delete?id=도서ID 로 이동해 삭제 처리
 function deleteConfirm(id) {
 	if (confirm("삭제 합니다!!") == true) location.href = "/BookMarket/books/delete?id=" + id;
 	else return;

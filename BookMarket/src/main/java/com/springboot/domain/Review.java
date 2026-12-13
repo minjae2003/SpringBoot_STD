@@ -13,6 +13,12 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
 
+/**
+ * 상품 리뷰 엔티티 (review 테이블, ddl-auto=update로 자동 생성)
+ * - 도서는 bookId(문자열)로 연결: 도서는 JdbcTemplate으로 관리하므로 JPA 연관관계를 걸지 않았다.
+ * - 작성자는 @ManyToOne으로 Member와 연결 (N:1 단방향, 외래키 member_num).
+ * - 별점·내용에는 Bean Validation 제약사항을 걸어 서버에서 입력값을 검사한다.
+ */
 @Entity
 @Data
 public class Review {

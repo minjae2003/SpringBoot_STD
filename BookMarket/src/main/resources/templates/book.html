@@ -48,6 +48,7 @@
 	<a href="/BookMarket/cart" class="btn btn-warning">장바구니 &raquo;</a>
 	<a href="/BookMarket/books" class="btn btn-secondary">도서 목록 &raquo;</a>
 
+	<!-- 관리자(ROLE_ADMIN)에게만 보이는 수정/삭제 버튼 (실제 접근 제한은 SecurityConfig에서 처리해야 함) -->
 	<a sec:authorize="hasRole('ROLE_ADMIN')" th:href="'/BookMarket/books/update?id='+${book.bookId}" class="btn btn-success">수정 &raquo;</a>
 	<a sec:authorize="hasRole('ROLE_ADMIN')" th:href="'javascript:deleteConfirm(\''+${book.bookId}+'\')'" class="btn btn-danger">삭제 &raquo;</a>
 </form>			
@@ -66,6 +67,7 @@
 
 		<!-- 리뷰 작성 폼 : 로그인한 사용자만 -->
 		<div sec:authorize="isAuthenticated()">
+			<!-- th:object : 컨트롤러가 넘긴 빈 Review 객체와 연결, th:field로 입력값 바인딩 -->
 			<form th:object="${review}" action="/BookMarket/reviews/add" method="post" class="mb-4">
 				<input type="hidden" name="bookId" th:value="${book.bookId}"/>
 				<div class="mb-2 row">
@@ -93,7 +95,7 @@
 			<a href="/BookMarket/login">로그인</a> 후 리뷰를 작성할 수 있습니다.
 		</div>
 
-		<!-- 리뷰 목록 -->
+		<!-- 리뷰 목록 : reviewList를 th:each로 반복 출력 (th:text라 HTML이 이스케이프되어 XSS 방지) -->
 		<p th:if="${#lists.isEmpty(reviewList)}" class="text-muted">아직 작성된 리뷰가 없습니다.</p>
 		<div th:each="r : ${reviewList}" class="border-bottom py-2">
 			<div class="d-flex justify-content-between">

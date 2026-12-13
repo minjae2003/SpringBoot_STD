@@ -13,9 +13,15 @@ import org.springframework.stereotype.Repository;
 import com.springboot.domain.Book;
 import com.springboot.exception.BookIdException;
 
+/**
+ * 도서 저장소 (퍼시스턴스 계층)
+ * - JdbcTemplate으로 MySQL의 book 테이블에 직접 SQL을 실행한다.
+ * - 조회 결과(ResultSet)는 BookRowMapper가 Book 객체로 변환한다.
+ */
 @Repository
 public class BookRepositoryImpl implements BookRepository {
 
+	// application.properties의 datasource 설정으로 스프링이 만들어 주입하는 JDBC 도우미 객체
 	@Autowired
 	private JdbcTemplate jdbcTemplate;
 
@@ -28,6 +34,8 @@ public class BookRepositoryImpl implements BookRepository {
 	}
 
 	// 도서 ID로 조회
+	// 1) count(*)로 도서가 있는지 확인 → 2) 있으면 한 건 조회 → 없으면 BookIdException 발생
+	//    (BookIdValidator가 이 예외로 "아직 없는 ID"인지 판단한다)
 	@Override
 	public Book getBookById(String bookId) {
 		Book bookInfo = null;
@@ -52,7 +60,8 @@ public class BookRepositoryImpl implements BookRepository {
 		return booksByCategory;
 	}
 
-	// 출판사 + 분류 필터 조회
+	// 출판사 + 분류 필터 조회 (예: /books/filter/bookFilter;publisher=길벗;category=IT전문서)
+	// 출판사 조건 결과와 분류 조건 결과를 각각 구한 뒤 retainAll()로 교집합만 남긴다.
 	@Override
 	public Set<Book> getBookListByFilter(Map<String, List<String>> filter) {
 		Set<Book> booksByPublisher = new HashSet<Book>();
@@ -78,11 +87,11 @@ public class BookRepositoryImpl implements BookRepository {
 			}
 		}
 
-		booksByCategory.retainAll(booksByPublisher);
+		booksByCategory.retainAll(booksByPublisher);   // 두 조건을 모두 만족하는 도서만 남김
 		return booksByCategory;
 	}
 
-	// 신규 도서 등록
+	// 신규 도서 등록 : ? 자리에 순서대로 값이 들어간다
 	@Override
 	public void setNewBook(Book book) {
 		String SQL = "INSERT INTO book (b_bookId, b_name, b_unitPrice, b_author, b_description, b_publisher, b_category, b_unitsInStock, b_releaseDate, b_condition, b_fileName) "
@@ -94,6 +103,8 @@ public class BookRepositoryImpl implements BookRepository {
 	}
 
 	// 도서 수정
+	// - 새 이미지를 올렸으면(fileName != null) 파일명까지 수정
+	// - 이미지를 올리지 않았으면 b_fileName은 그대로 두고 나머지만 수정 (기존 이미지 유지)
 	@Override
 	public void setUpdateBook(Book book) {
 		if (book.getFileName() != null) {
@@ -109,7 +120,7 @@ public class BookRepositoryImpl implements BookRepository {
 		}
 	}
 
-	// 도서 삭제
+	// 도서 삭제 : 도서ID가 일치하는 행 삭제 (리뷰 삭제는 서비스 계층에서 먼저 처리)
 	public void setDeleteBook(String bookID) {
 		String SQL = "DELETE from book where b_bookId = ?";
 		jdbcTemplate.update(SQL, bookID);
