@@ -16,6 +16,9 @@ public class BookServiceImpl implements BookService {
     @Autowired
     private BookRepository bookRepository;
 
+    @Autowired
+    private ReviewService reviewService;
+
     @Override
     public List<Book> getAllBookList() {
         List<Book> books = bookRepository.getAllBookList();
@@ -45,6 +48,7 @@ public class BookServiceImpl implements BookService {
     	bookRepository.setUpdateBook(book);
     }
     public void setDeleteBook(String bookID) {
+    	reviewService.deleteReviewsByBook(bookID);   // 도서의 리뷰 먼저 삭제
     	bookRepository.setDeleteBook(bookID);
     }
 }

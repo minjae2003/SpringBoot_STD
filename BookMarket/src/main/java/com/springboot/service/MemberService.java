@@ -10,6 +10,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import com.springboot.domain.Member;
 import com.springboot.repository.MemberRepository;
+import com.springboot.repository.ReviewRepository;
 
 import jakarta.transaction.Transactional;
 
@@ -20,6 +21,7 @@ public class MemberService implements UserDetailsService {
 
 
     private final MemberRepository memberRepository;
+    private final ReviewRepository reviewRepository;
 
     public Member saveMember(Member member){
         validateDuplicateMember(member);
@@ -34,6 +36,7 @@ public class MemberService implements UserDetailsService {
    
     public void deleteMember(String memberId){
     	Member member = memberRepository.findByMemberId(memberId);
+    	reviewRepository.deleteByMember(member);   // 회원이 쓴 리뷰 먼저 삭제
     	memberRepository.deleteById(member.getNum());
     	 
         

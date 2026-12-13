@@ -62,6 +62,7 @@ public class SecurityConfig{
         		authorizeRequests -> authorizeRequests            
         		.requestMatchers("/books/add").hasRole("ADMIN" )  
         		.requestMatchers("/order/list").hasRole("ADMIN" ) 
+        		.requestMatchers("/reviews/**").authenticated()   // 리뷰 등록/삭제는 로그인 사용자만
         		//.requestMatchers("/members").hasRole("USER" ) 
         		//.requestMatchers("/order/**").hasAnyRole("USER", "ADMIN" )   
         		.anyRequest().permitAll()

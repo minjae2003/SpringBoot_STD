@@ -53,6 +53,71 @@
 </form>			
 		</div> 
   </div>
+
+	<!-- 상품 리뷰 -->
+	<div class="mt-5">
+		<h4>상품 리뷰
+			<small class="text-muted fs-6">
+				평균 <span class="text-warning">★</span> <span th:text="${avgRating}"></span>
+				(<span th:text="${#lists.size(reviewList)}"></span>개)
+			</small>
+		</h4>
+		<hr>
+
+		<!-- 리뷰 작성 폼 : 로그인한 사용자만 -->
+		<div sec:authorize="isAuthenticated()">
+			<form th:object="${review}" action="/BookMarket/reviews/add" method="post" class="mb-4">
+				<input type="hidden" name="bookId" th:value="${book.bookId}"/>
+				<div class="mb-2 row">
+					<label class="col-sm-1 col-form-label">별점</label>
+					<div class="col-sm-3">
+						<select th:field="*{rating}" class="form-select">
+							<option value="0">선택하세요</option>
+							<option value="5">★★★★★ (5)</option>
+							<option value="4">★★★★ (4)</option>
+							<option value="3">★★★ (3)</option>
+							<option value="2">★★ (2)</option>
+							<option value="1">★ (1)</option>
+						</select>
+						<p class="text-danger" th:errors="*{rating}"></p>
+					</div>
+				</div>
+				<div class="mb-2">
+					<textarea th:field="*{content}" class="form-control" rows="3" placeholder="리뷰를 작성해 주세요 (500자 이내)"></textarea>
+					<p class="text-danger" th:errors="*{content}"></p>
+				</div>
+				<button type="submit" class="btn btn-primary btn-sm">리뷰 등록</button>
+			</form>
+		</div>
+		<div sec:authorize="isAnonymous()" class="mb-4">
+			<a href="/BookMarket/login">로그인</a> 후 리뷰를 작성할 수 있습니다.
+		</div>
+
+		<!-- 리뷰 목록 -->
+		<p th:if="${#lists.isEmpty(reviewList)}" class="text-muted">아직 작성된 리뷰가 없습니다.</p>
+		<div th:each="r : ${reviewList}" class="border-bottom py-2">
+			<div class="d-flex justify-content-between">
+				<div>
+					<span class="text-warning" th:text="'★ ' + ${r.rating}"></span>
+					<b class="ms-2" th:text="${r.member.memberId}"></b>
+					<small class="text-muted ms-2" th:text="${r.createdDate}"></small>
+				</div>
+				<!-- 삭제 버튼 : 작성자 본인 -->
+				<form th:if="${loginId == r.member.memberId}" action="/BookMarket/reviews/delete" method="post">
+					<input type="hidden" name="id" th:value="${r.id}"/>
+					<input type="hidden" name="bookId" th:value="${book.bookId}"/>
+					<button type="submit" class="btn btn-outline-danger btn-sm">삭제</button>
+				</form>
+				<!-- 삭제 버튼 : 관리자 (본인 리뷰가 아닐 때) -->
+				<form sec:authorize="hasRole('ROLE_ADMIN')" th:unless="${loginId == r.member.memberId}" action="/BookMarket/reviews/delete" method="post">
+					<input type="hidden" name="id" th:value="${r.id}"/>
+					<input type="hidden" name="bookId" th:value="${book.bookId}"/>
+					<button type="submit" class="btn btn-outline-danger btn-sm">관리자 삭제</button>
+				</form>
+			</div>
+			<p class="mt-1 mb-0" th:text="${r.content}"></p>
+		</div>
+	</div>
   
   	<!-- 바닥글 -->
 	<th:block th:replace="~{module/footer}"></th:block>

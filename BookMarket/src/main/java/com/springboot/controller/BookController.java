@@ -7,6 +7,7 @@ import java.util.Set;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.ui.ModelMap;
@@ -24,7 +25,9 @@ import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.ModelAndView;
 
 import com.springboot.domain.Book;
+import com.springboot.domain.Review;
 import com.springboot.service.BookService;
+import com.springboot.service.ReviewService;
 
 import jakarta.validation.Valid;
 
@@ -34,6 +37,9 @@ public class BookController {
 
     @Autowired
     private BookService bookService;
+
+    @Autowired
+    private ReviewService reviewService;
 
     @Value("${file.uploadDir}")
     String fileDir;
@@ -64,11 +70,18 @@ public class BookController {
 
     @GetMapping("/book")
     public String requestBookById(
-            @RequestParam("id") String bookId, Model model) {
+            @RequestParam("id") String bookId, Model model, Authentication authentication) {
 
         Book bookById = bookService.getBookById(bookId);
 
         model.addAttribute("book", bookById);
+
+        // 상품 리뷰
+        model.addAttribute("reviewList", reviewService.getReviewList(bookId));
+        model.addAttribute("avgRating", reviewService.getAvgRating(bookId));
+        model.addAttribute("review", new Review());   // 리뷰 작성 폼용 빈 객체
+        if (authentication != null)
+            model.addAttribute("loginId", authentication.getName());
 
         return "book";
     }
